@@ -1,0 +1,21 @@
+{
+  "name": "edunotes-ai",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "EduNotes AI - study notes for Indian students, Class 6-12",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "db:migrate": "node --env-file=.env scripts/db-migrate.mjs"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "pdfkit": "^0.15.1",
+    "pg": "8.23.1",
+    "qrcode": "^1.5.4"
+  },
+  "devDependencies": {
+    "@types/pg": "8.20.0"
+  }
+}

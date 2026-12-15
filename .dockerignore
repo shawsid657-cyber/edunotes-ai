@@ -1,0 +1,12 @@
+node_modules
+data
+shots
+.git
+.gitignore
+.env
+.env.local
+.env*.local
+*.log
+Dockerfile
+.dockerignore
+render.yaml

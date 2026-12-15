@@ -1,0 +1,24 @@
+# Render Blueprint for EduNotes AI.
+# In Render: New > Blueprint > connect this GitHub repo. Render reads this file.
+services:
+  - type: web
+    name: edunotes-ai
+    runtime: docker
+    plan: starter
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /
+    # Set both values in the Render dashboard when Render asks for them.
+    # DATABASE_URL = Postgres connection string (for example from Neon).
+    # ADMIN_PIN    = secret Admin PIN. If empty, the app uses 1234.
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: ADMIN_PIN
+        sync: false
+    # SQLite lives in data/edunotes.db. Keep it on a disk so data survives restarts.
+    # Render disks need a paid instance type (starter or higher).
+    disk:
+      name: edunotes-data
+      mountPath: /app/data
+      sizeGB: 1
